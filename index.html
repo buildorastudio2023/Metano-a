@@ -276,8 +276,11 @@ async function charger(remplir) {
   if (!data) return quitter('Compte introuvable : il a peut-être été supprimé.');
   const { code, ...sansCode } = data;
   // La vue d'origine n'inclut pas la colonne email : on la lit dans la table.
-  const plus = await db.from('personnes').select('email').eq('id', id).maybeSingle();
+  const plus = await db.from('personnes').select('email,suspendu_le,suspendu_jusqua').eq('id', id).maybeSingle();
   if (moi !== id) return;
+  const s = plus.data;
+  if (s?.suspendu_le && (!s.suspendu_jusqua || new Date(s.suspendu_jusqua) > new Date()))
+    return quitter(s.suspendu_jusqua ? `Compte suspendu jusqu’au ${quand(s.suspendu_jusqua)}.` : 'Compte suspendu jusqu’à sa réactivation.');
   sansCode.email = plus.data?.email || '';
   afficher(sansCode, remplir);
   solde();

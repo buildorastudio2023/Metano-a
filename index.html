@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://raw.githubusercontent.com; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://dgcskfdloxrmduppcbgq.supabase.co wss://dgcskfdloxrmduppcbgq.supabase.co; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://raw.githubusercontent.com data:; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://dgcskfdloxrmduppcbgq.supabase.co wss://dgcskfdloxrmduppcbgq.supabase.co; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Metanoïa, espace membre</title>
@@ -649,6 +649,33 @@ dd {
 
 #copier-numero { margin-top: 16px; }
 
+/* --- QR Code du numéro attribué --- */
+.bloc-qr {
+  margin-top: 18px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--bord);
+  border-radius: var(--rayon);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.bloc-qr p {
+  margin: 0;
+  font-size: 0.84rem;
+}
+.qr-cadre {
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 12px;
+  display: inline-grid;
+  place-items: center;
+}
+.qr-cadre img, .qr-cadre canvas {
+  display: block;
+}
+
 #rip {
   font-size: clamp(1.25rem, 5vw, 1.65rem);
   font-weight: 700;
@@ -880,7 +907,14 @@ section, [data-panneau] { animation: entree 0.28s ease; }
 <p id="direct">Synchronisation en cours…</p>
 <div class="raccourcis"><button type="button" data-i="⇄" data-clic="[data-vue=rip]">Virement</button><button type="button" data-i="⧉" data-clic="#copier-numero">Copier n°</button><button type="button" data-i="✎" data-clic="[data-vue=compte]">Modifier</button><button type="button" data-i="↺" data-clic="[data-vue=histo]">Activité</button><button type="button" data-i="⏻" data-clic="#sortir">Quitter</button></div>
 <div class="onglets" role="group" aria-label="Espace membre"><button data-vue="profil" data-i="◉">Mon identité</button><button data-vue="rip" data-i="⇄">RIP</button><button data-vue="compte" data-i="✎">Gérer mon compte</button><button data-vue="histo" data-i="↺">Historique</button><button data-vue="services" data-i="▦">Services</button></div>
-<div data-panneau="profil"><dl id="fiche"></dl><button id="copier-numero" class="btn">Copier mon numéro</button></div>
+<div data-panneau="profil">
+<dl id="fiche"></dl>
+<button id="copier-numero" class="btn">Copier mon numéro</button>
+<div class="bloc-qr">
+  <p>QR code de mon numéro attribué</p>
+  <div id="qr-profil" class="qr-cadre" aria-label="QR code du numéro attribué"></div>
+</div>
+</div>
 <div data-panneau="rip" hidden>
 <button type="button" class="btn" id="generer" hidden>Générer mon RIP</button>
 <div id="avec-rip" hidden><p>Mon RIP</p><p id="rip"></p><button type="button" id="copier-rip">Copier mon RIP</button>
@@ -902,7 +936,9 @@ section, [data-panneau] { animation: entree 0.28s ease; }
 <div data-panneau="services" hidden><div class="grille"><article class="futur"><h3>CNIE</h3><p>Module à venir.</p></article><article class="futur"><h3>Metos</h3><p>Votre solde s’affiche en haut de votre espace.</p></article><article class="futur"><h3>Autres services</h3><p>Aucun service activé pour le moment.</p></article></div></div>
 <div class="actions"><button id="sortir">Se déconnecter</button></div>
 <dialog id="nouveau"><h3>Compte créé</h3><p>Voici votre numéro de membre. Conservez-le : il est demandé à chaque connexion.</p>
-<p id="numero-genere"></p><p id="copie" role="status"></p>
+<p id="numero-genere"></p>
+<div class="bloc-qr"><div id="qr-nouveau" class="qr-cadre" aria-label="QR code du numéro généré"></div></div>
+<p id="copie" role="status"></p>
 <div class="actions"><button type="button" class="btn" id="copier-nouveau">Copier le numéro</button><button type="button" id="continuer">Continuer</button></div></dialog>
 <dialog id="confirm"><p>Supprimer définitivement votre compte ?</p>
 <form method="dialog" class="actions"><button value="non">Annuler</button><button value="oui" class="danger">Supprimer</button></form></dialog>
@@ -917,6 +953,7 @@ section, [data-panneau] { animation: entree 0.28s ease; }
 <p>Elles ne sont ni vendues ni partagées avec une autre organisation. Nous nous engageons à les traiter de façon confidentielle.</p>
 <form method="dialog" class="actions"><button class="btn">J’ai compris</button></form></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
 <script>
 // Clé « publishable » : publique par conception. Ne mettez jamais ici une clé secrète (sb_secret_… ou service_role).
 window.CONFIG = {
@@ -964,10 +1001,26 @@ function route() {
   $('#nav').hidden = !!moi;
 }
 
+function genererQR(cible, texte) {
+  const el = $(cible);
+  if (!el) return;
+  el.replaceChildren();
+  if (!texte || !window.QRCode) return;
+  new QRCode(el, {
+    text: String(texte),
+    width: 148,
+    height: 148,
+    colorDark: '#080d18',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+}
+
 function afficher(p, remplir) {
   const avant = fiche; fiche = p;
   $('#avatar').textContent = (p.prenom || '?')[0].toUpperCase(); $('#num').textContent = p.numero_attribue;
   $('#bonjour').textContent = `Bonjour ${p.prenom}`;
+  genererQR('#qr-profil', p.numero_attribue);
   const lignes = {
     'Email': p.email, 'Prénom': p.prenom, 'Numéro attribué': p.numero_attribue, 
     'Date de naissance': p.date_naissance_fr || versFR(p.date_naissance),
@@ -988,6 +1041,7 @@ function afficher(p, remplir) {
 function quitter(texte) {
   if (canal) db.removeChannel(canal);
   canal = moi = fiche = secret = montant = null; attente = ''; $('#f-payer').reset(); $('#operations').replaceChildren(); $('#rip').textContent = ''; $('#generer').hidden = $('#avec-rip').hidden = true; peindre('…'); $('#num').textContent = $('#avatar').textContent = '';
+  $('#qr-profil').replaceChildren(); $('#qr-nouveau').replaceChildren();
   $('#histo').replaceChildren(); $('#direct').textContent = 'Synchronisation en cours…';
   $('#f-modif').reset(); $('#fiche').replaceChildren(); $('#bonjour').textContent = '';
   location.hash = 'connexion'; route(); message(texte);
@@ -1065,7 +1119,9 @@ soumettre('#f-inscription', async (v, form) => {
   form.reset();
   secret = { numero, code: v.code };
   await ouvrir(data.id, '');
-  $('#numero-genere').textContent = numero; $('#copie').textContent = '';
+  $('#numero-genere').textContent = numero;
+  genererQR('#qr-nouveau', numero);
+  $('#copie').textContent = '';
   $('#nouveau').showModal();
 });
 

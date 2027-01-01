@@ -106,6 +106,10 @@ h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; letter-spacing: -0
 .hero p { font-size: 1.05rem; max-width: 42ch; margin-bottom: 28px; }
 .grand { font-size: 1rem; padding: 15px 30px; }
 
+.boutons { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn.contour { background: transparent; color: var(--texte); }
+.btn.contour:hover { background: var(--surface-2); }
+
 .harcelement {
   display: grid;
   grid-template-columns: 1.4fr 1fr;
@@ -275,7 +279,10 @@ footer {
       <div>
         <h1>Rejoignez Metanoïa</h1>
         <p>Créez votre compte et recevez tout de suite votre numéro de membre, avec son QR code.</p>
-        <a class="btn grand" href="#inscription">Créer mon compte</a>
+        <div class="boutons">
+          <a class="btn grand" href="#inscription">Créer mon compte</a>
+          <a class="btn grand contour" href="https://metanoia-c2g.pages.dev/entree/?next=%2F" target="_blank" rel="noopener noreferrer">Se connecter</a>
+        </div>
       </div>
       <div class="carte" aria-hidden="true">
         <b>Metanoïa</b>

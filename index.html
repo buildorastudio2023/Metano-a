@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://raw.githubusercontent.com data:; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://dgcskfdloxrmduppcbgq.supabase.co wss://dgcskfdloxrmduppcbgq.supabase.co; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://raw.githubusercontent.com data:; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://dgcskfdloxrmduppcbgq.supabase.co; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Metanoïa, espace membre</title>
+<title>Metanoïa, inscription</title>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -13,7 +13,6 @@
   --fond: #080d18;
   --surface: #0f1626;
   --surface-2: #141d31;
-  --surface-hover: #1a253d;
   --bord: rgba(255, 255, 255, 0.085);
   --bord-fort: rgba(255, 255, 255, 0.16);
   --accent: #3b66f5;
@@ -21,12 +20,8 @@
   --accent-doux: rgba(59, 102, 245, 0.14);
   --texte: #f1f4fa;
   --gris: #94a1b8;
-  --gris-doux: #68758e;
   --danger: #f27488;
-  --danger-fond: rgba(242, 116, 136, 0.09);
-  --rayon: 16px;
-  --rayon-sm: 10px;
-  --ombre-carte: 0 24px 48px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --ombre: 0 24px 48px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 * { box-sizing: border-box; }
@@ -35,41 +30,37 @@
 body {
   margin: 0;
   min-height: 100vh;
-  font: 400 15px/1.62 Sora, system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  font: 400 15px/1.62 Sora, system-ui, sans-serif;
   color: var(--texte);
   background:
     radial-gradient(ellipse 70% 45% at 50% -10%, rgba(36, 62, 128, 0.28), transparent 70%),
     var(--fond);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
 header, main, footer {
+  width: 100%;
   max-width: 1060px;
   margin-inline: auto;
   padding-inline: 24px;
 }
+main { flex: 1; padding-block: 36px 56px; }
 
-/* --- En-tête & Navigation --- */
+/* En-tête */
 header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   padding-block: 16px;
-  background: rgba(8, 13, 24, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--bord);
 }
-
 .logo {
   font-weight: 700;
   font-size: 1.15rem;
-  letter-spacing: -0.025em;
   color: var(--texte);
   text-decoration: none;
   display: inline-flex;
@@ -84,634 +75,133 @@ header {
   background: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-doux);
 }
-
-a { color: var(--texte); }
-
-#nav, .onglets {
+nav {
   display: flex;
-  align-items: center;
   gap: 4px;
   padding: 4px;
   background: var(--surface);
   border: 1px solid var(--bord);
   border-radius: 12px;
 }
-
-#nav a, .onglets button {
-  border: 0;
-  background: transparent;
+nav a {
   color: var(--gris);
   border-radius: 8px;
   padding: 7px 14px;
   font-size: 0.86rem;
   font-weight: 600;
   text-decoration: none;
-  text-align: center;
-  cursor: pointer;
-  transition: color 0.16s ease, background-color 0.16s ease;
 }
+nav a:hover { color: var(--texte); }
+nav a[aria-current="page"] { background: var(--texte); color: var(--fond); }
 
-#nav a:hover, .onglets button:hover {
-  color: var(--texte);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-#nav a[aria-current="page"], .onglets [aria-pressed="true"] {
-  background: var(--texte);
-  color: var(--fond);
-}
-
-/* --- Typographie --- */
-main { padding-block: 36px 72px; }
-
-h1 {
-  font-size: clamp(2.15rem, 5.2vw, 3.35rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  margin: 0 0 18px;
-  color: var(--texte);
-}
-
-h2 {
-  font-size: clamp(1.35rem, 2.5vw, 1.65rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
-  margin: 64px 0 20px;
-  color: var(--texte);
-}
-
-h3 {
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  margin: 0 0 6px;
-  color: var(--texte);
-}
-
-p {
-  color: var(--gris);
-  margin: 0 0 14px;
-}
-
-/* --- Bannière de sensibilisation --- */
-.banniere-harcelement {
+/* Accueil : la bannière puis la carte */
+.banniere {
   position: relative;
-  width: 100%;
-  height: clamp(220px, 31vw, 340px);
-  margin-bottom: 32px;
+  height: clamp(200px, 31vw, 340px);
+  margin-bottom: 40px;
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid var(--bord-fort);
   background: var(--surface);
-  box-shadow: var(--ombre-carte);
+  box-shadow: var(--ombre);
 }
-
-.banniere-harcelement img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.banniere-harcelement::after {
+.banniere img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.banniere::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(8, 13, 24, 0.82) 0%, rgba(8, 13, 24, 0.12) 52%, transparent 100%);
+  background: linear-gradient(to top, rgba(8, 13, 24, 0.82), rgba(8, 13, 24, 0.1) 52%, transparent);
   pointer-events: none;
 }
-
-.banniere-cta {
+.banniere .btn {
   position: absolute;
   left: 50%;
-  bottom: 20px;
+  bottom: 18px;
   transform: translateX(-50%);
   z-index: 2;
   white-space: nowrap;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-}
-
-/* --- Page d'accueil --- */
-.hero {
-  display: grid;
-  grid-template-columns: 1.25fr 0.95fr;
-  gap: 56px;
-  align-items: center;
-  padding: 12px 0 20px;
-}
-
-.hero p {
-  font-size: 1.02rem;
-  line-height: 1.65;
-  max-width: 48ch;
-  margin-bottom: 28px;
 }
 
 .carte {
-  position: relative;
   aspect-ratio: 1.586;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
   border-radius: 20px;
   padding: 28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   background:
-    linear-gradient(145deg, rgba(59, 102, 245, 0.22) 0%, transparent 48%),
-    linear-gradient(160deg, #17233f 0%, #0d1424 65%, #090e1a 100%);
+    linear-gradient(145deg, rgba(59, 102, 245, 0.22), transparent 48%),
+    linear-gradient(160deg, #17233f, #0d1424 65%, #090e1a);
   border: 1px solid var(--bord-fort);
-  box-shadow: var(--ombre-carte);
-  overflow: hidden;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  box-shadow: var(--ombre);
 }
-.carte:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.24);
-}
-.carte b {
-  font-size: 0.95rem;
-  letter-spacing: -0.01em;
-  color: var(--texte);
-}
-.carte span {
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--gris);
-}
-.carte strong {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--texte);
-  letter-spacing: -0.01em;
-}
+.carte span { font-size: 0.8rem; color: var(--gris); }
+.carte strong { font-size: 1.15rem; font-weight: 600; }
 .puce {
   width: 44px;
   height: 32px;
   border-radius: 6px;
-  background: linear-gradient(135deg, #d7dfed 0%, #8a97b0 55%, #5c6880 100%);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  background: linear-gradient(135deg, #d7dfed, #8a97b0 55%, #5c6880);
 }
 
-/* Grilles de contenu */
-.grille {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  padding: 0;
-  margin: 0;
-  list-style-position: inside;
-}
+/* Formulaire et boutons */
+#inscription { max-width: 460px; margin: 0 auto; }
+h2 { font-size: 1.5rem; margin: 0 0 20px; text-align: center; }
+h3 { margin: 0 0 8px; font-size: 1.05rem; }
+p { color: var(--gris); margin: 0 0 14px; }
 
-.grille > * {
+form:not(.actions), dialog {
   background: var(--surface);
   border: 1px solid var(--bord);
-  border-radius: var(--rayon);
-  padding: 22px;
-  transition: border-color 0.18s ease, background-color 0.18s ease;
-}
-
-.grille > *:hover {
-  border-color: var(--bord-fort);
-  background: var(--surface-2);
-}
-
-.grille p {
-  font-size: 0.9rem;
-  margin: 0;
-  line-height: 1.55;
-}
-
-ol.grille {
-  counter-reset: etape;
-  list-style: none;
-}
-ol.grille > li {
-  counter-increment: etape;
-  position: relative;
-}
-ol.grille > li::before {
-  content: "0" counter(etape);
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #8fb0ff;
-  background: var(--accent-doux);
-  padding: 3px 8px;
-  border-radius: 6px;
-  margin-bottom: 12px;
-}
-
-.futur {
-  border-style: dashed;
-  background: rgba(15, 22, 38, 0.55);
-}
-.futur h3::after {
-  content: "Bientôt";
-  display: inline-block;
-  margin-left: 8px;
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--gris);
-  border: 1px solid var(--bord-fort);
-  border-radius: 99px;
-  padding: 1px 7px;
-  vertical-align: middle;
-}
-
-/* FAQ */
-details {
-  border-bottom: 1px solid var(--bord);
-  padding: 16px 0;
-}
-summary {
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 0.96rem;
-  color: var(--texte);
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-}
-summary::-webkit-details-marker { display: none; }
-summary::after {
-  content: "+";
-  color: var(--gris);
-  font-size: 1.15rem;
-  font-weight: 400;
-  transition: transform 0.2s ease;
-}
-details[open] summary::after {
-  content: "−";
-  color: var(--texte);
-}
-details p {
-  margin: 10px 0 2px;
-  font-size: 0.92rem;
-  max-width: 68ch;
-}
-
-/* --- Formulaires & Boutons --- */
-#inscription, #connexion {
-  max-width: 460px;
-  margin: 24px auto 0;
-}
-#inscription h2, #connexion h2 {
-  margin: 0 0 20px;
-  text-align: center;
-}
-
-form:not(.actions), dl, dialog {
-  background: var(--surface);
-  border: 1px solid var(--bord);
-  border-radius: var(--rayon);
+  border-radius: 16px;
   padding: 26px;
-  box-shadow: var(--ombre-carte);
+  box-shadow: var(--ombre);
 }
-
-form:not(.actions) {
-  display: grid;
-  gap: 16px;
-}
-
-label {
-  display: grid;
-  gap: 6px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--gris);
-}
-
-input, select {
+form:not(.actions) { display: grid; gap: 16px; }
+label { display: grid; gap: 6px; font-size: 0.84rem; font-weight: 600; color: var(--gris); }
+input {
   font: inherit;
-  font-size: 15px;
   color: var(--texte);
   background: var(--fond);
   border: 1px solid var(--bord-fort);
-  border-radius: var(--rayon-sm);
+  border-radius: 10px;
   padding: 11px 13px;
   min-width: 0;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
-
-input::placeholder { color: var(--gris-doux); }
-
-input:focus, select:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-doux);
-}
-
-button:focus-visible, a:focus-visible {
-  outline: 2px solid #8fb0ff;
-  outline-offset: 2px;
-}
+input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-doux); }
+button:focus-visible, a:focus-visible { outline: 2px solid #8fb0ff; outline-offset: 2px; }
 
 button, .btn {
   font: 600 0.9rem Sora, system-ui, sans-serif;
   color: var(--texte);
   background: transparent;
   border: 1px solid var(--bord-fort);
-  border-radius: var(--rayon-sm);
+  border-radius: 10px;
   padding: 11px 20px;
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.1s ease;
 }
-
-button:hover, .btn:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.28);
-}
-
-button:active, .btn:active { transform: translateY(1px); }
 button:disabled { opacity: 0.5; cursor: wait; }
-
-.btn {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-}
-.btn:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-}
-
-.second {
-  background: transparent;
-  border-color: var(--bord-fort);
-  color: var(--texte);
-}
-.second:hover {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.danger {
-  color: var(--danger);
-  border-color: rgba(242, 116, 136, 0.35);
-  background: var(--danger-fond);
-}
-.danger:hover {
-  background: rgba(242, 116, 136, 0.16);
-  border-color: var(--danger);
-}
-
+.btn { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:hover { background: var(--accent-hover); }
 .voir {
   justify-self: start;
   border: 0;
-  background: none;
   padding: 0;
   margin-top: -8px;
   font-size: 0.78rem;
   font-weight: 400;
   color: #8fb0ff;
 }
-.voir:hover {
-  background: none;
-  text-decoration: underline;
-}
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 
-.actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
-
-/* --- Espace membre --- */
-#espace {
-  max-width: 680px;
-  margin: auto;
-}
-
-.solde {
-  padding: 28px;
-  border-radius: 22px;
-  text-align: center;
-  background:
-    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59, 102, 245, 0.22), transparent 65%),
-    linear-gradient(180deg, #141e35 0%, #0d1424 100%);
-  border: 1px solid var(--bord-fort);
-  box-shadow: var(--ombre-carte);
-}
-
-.solde small {
-  color: var(--gris);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.qui {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  text-align: left;
-  margin-bottom: 26px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--bord);
-  overflow-wrap: anywhere;
-}
-.qui h2 {
-  margin: 0;
-  font-size: 1.08rem;
-  letter-spacing: -0.015em;
-}
-.qui small {
-  text-transform: none;
-  letter-spacing: 0.02em;
-  font-variant-numeric: tabular-nums;
-}
-
-#avatar {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  background: var(--texte);
-  color: var(--fond);
-  font-weight: 700;
-  font-size: 1.05rem;
-}
-
-#montant {
-  margin: 6px 0 16px;
-  font-size: clamp(2.1rem, 8vw, 3.1rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--texte);
-  font-variant-numeric: tabular-nums;
-}
-
-#oeil {
-  padding: 6px 14px;
-  font-size: 0.78rem;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.04);
-  border-color: var(--bord);
-  color: var(--gris);
-}
-#oeil:hover { color: var(--texte); }
-
-#direct {
-  text-align: center;
-  font-size: 0.74rem;
-  color: var(--gris-doux);
-  margin: 12px 0 22px;
-  letter-spacing: 0.02em;
-}
-
-.raccourcis {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-  margin: 0 auto 26px;
-}
-.raccourcis button {
-  border: 0;
-  background: none;
-  padding: 6px 2px;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--gris);
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-}
-.raccourcis button:hover {
-  background: none;
-  color: var(--texte);
-}
-.raccourcis button::before {
-  content: attr(data-i);
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  font-size: 1.15rem;
-  color: var(--texte);
-  background: var(--surface);
-  border: 1px solid var(--bord);
-  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
-}
-.raccourcis button:hover::before {
-  background: var(--surface-2);
-  border-color: var(--bord-fort);
-  transform: translateY(-2px);
-}
-
-.onglets {
-  width: 100%;
-  margin: 0 0 22px;
-  justify-content: space-between;
-}
-.onglets button { flex: 1; white-space: nowrap; }
-
-#fiche {
-  display: block;
-  padding: 4px 22px;
-  margin: 0;
-}
-#fiche > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 20px;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--bord);
-}
-#fiche > div:last-child { border-bottom: 0; }
-dt { color: var(--gris); font-size: 0.85rem; }
-dd {
-  margin: 0;
-  text-align: right;
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--texte);
-  overflow-wrap: anywhere;
-  font-variant-numeric: tabular-nums;
-}
-
-#copier-numero { margin-top: 16px; }
-
-/* --- QR Code du numéro attribué --- */
-.bloc-qr {
-  margin-top: 18px;
-  padding: 18px;
-  background: var(--surface);
-  border: 1px solid var(--bord);
-  border-radius: var(--rayon);
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  text-align: center;
-}
-.bloc-qr p {
-  margin: 0;
-  font-size: 0.84rem;
-}
-.qr-cadre {
-  background: #ffffff;
-  padding: 12px;
-  border-radius: 12px;
-  display: inline-grid;
-  place-items: center;
-}
-.qr-cadre img, .qr-cadre canvas {
-  display: block;
-}
-
-#rip {
-  font-size: clamp(1.25rem, 5vw, 1.65rem);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--texte);
-  background: var(--surface);
-  border: 1px solid var(--bord);
-  border-radius: var(--rayon-sm);
-  padding: 14px 18px;
-  margin: 6px 0 12px;
-  user-select: all;
-  font-variant-numeric: tabular-nums;
-}
-#copier-rip { margin-bottom: 24px; }
-
-#espace .grille { grid-template-columns: 1fr; }
-
-#histo, .liste {
-  list-style: none;
-  padding: 0;
-  margin: 12px 0 0;
-}
-#histo li, .liste li {
-  background: var(--surface);
-  border: 1px solid var(--bord);
-  border-radius: var(--rayon-sm);
-  padding: 13px 16px;
-  margin-bottom: 8px;
-  font-size: 0.88rem;
-  color: var(--texte);
-  overflow-wrap: anywhere;
-  font-variant-numeric: tabular-nums;
-}
-#histo li { border-left: 3px solid var(--accent); }
-
-/* --- Notifications & Boîtes de dialogue --- */
+/* Messages et fenêtres */
 #msg {
   position: fixed;
   z-index: 20;
@@ -727,572 +217,246 @@ dd {
   color: var(--texte);
   font-size: 0.88rem;
   font-weight: 600;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
   cursor: pointer;
 }
 #msg.err { border-color: var(--danger); }
-
-dialog {
-  color: var(--texte);
-  max-width: min(460px, calc(100% - 32px));
-}
-dialog::backdrop {
-  background: rgba(4, 8, 16, 0.72);
-  backdrop-filter: blur(4px);
-}
-dialog h2, dialog h3 { margin-top: 0; }
-#avis h2 { margin-top: 0; }
-
+dialog { color: var(--texte); max-width: min(460px, calc(100% - 32px)); }
+dialog::backdrop { background: rgba(4, 8, 16, 0.72); }
 #numero-genere {
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
   color: var(--texte);
   background: var(--fond);
   border: 1px solid var(--bord-fort);
-  border-radius: var(--rayon-sm);
+  border-radius: 10px;
   padding: 12px 16px;
   user-select: all;
   overflow-wrap: anywhere;
-  font-variant-numeric: tabular-nums;
 }
+#qr-nouveau { background: #fff; padding: 12px; border-radius: 12px; width: max-content; margin: auto; }
+#qr-nouveau img, #qr-nouveau canvas { display: block; }
 
-/* --- Pied de page --- */
+/* Pied de page */
 footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-block: 28px;
-  margin-top: 40px;
+  padding-block: 24px;
   border-top: 1px solid var(--bord);
-  color: var(--gris-doux);
+  color: var(--gris);
   font-size: 0.84rem;
 }
-#relire {
-  padding: 7px 14px;
-  font-size: 0.8rem;
-  border-color: var(--bord);
-  color: var(--gris);
-}
-#relire:hover { color: var(--texte); }
+#relire { padding: 7px 14px; font-size: 0.8rem; color: var(--gris); }
 
-/* --- Animations --- */
-section, [data-panneau] { animation: entree 0.28s ease; }
-@keyframes entree {
-  from { opacity: 0; transform: translateY(6px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
-}
-
-/* --- Mobile --- */
-@media (max-width: 780px) {
+@media (max-width: 600px) {
   header, main, footer { padding-inline: 16px; }
-  main { padding-block: 20px 48px; }
   header { justify-content: center; }
-
-  .banniere-harcelement {
-    height: clamp(190px, 46vw, 250px);
-    border-radius: 16px;
-    margin-bottom: 24px;
-  }
-  .banniere-cta {
-    bottom: 14px;
-    padding: 9px 16px;
-    font-size: 0.82rem;
-  }
-
-  .hero, .grille { grid-template-columns: 1fr; }
-  .hero { gap: 32px; padding-top: 8px; }
-  .carte { width: 100%; max-width: 380px; margin: auto; }
-
-  h2 { margin-top: 44px; }
-  form .btn, .hero .btn, #espace .actions button, #copier-numero { width: 100%; }
-
-  #nav, .onglets {
-    position: fixed;
-    z-index: 15;
-    left: 12px;
-    right: 12px;
-    bottom: calc(12px + env(safe-area-inset-bottom));
-    width: auto;
-    margin: 0;
-    padding: 5px;
-    background: rgba(15, 22, 38, 0.94);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-radius: 16px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
-  }
-  #nav a, .onglets button {
-    flex: 1;
-    display: grid;
-    justify-items: center;
-    gap: 2px;
-    padding: 7px 2px;
-    font-size: 0.65rem;
-    line-height: 1.2;
-    border-radius: 11px;
-  }
-  #nav a::before, .onglets button::before {
-    content: attr(data-i);
-    font-size: 1.15rem;
-    line-height: 1;
-  }
-
-  .raccourcis button::before { width: 44px; height: 44px; }
-  body { padding-bottom: 92px; }
-  #msg { bottom: 92px; }
+  main { padding-block: 20px 40px; }
+  .banniere { border-radius: 16px; margin-bottom: 28px; }
+  form .btn { width: 100%; }
 }
 </style>
 </head>
 <body>
-<header><a href="#accueil" class="logo">Metanoïa</a>
-<nav id="nav" aria-label="Navigation"><a href="#accueil" data-i="⌂">Accueil</a><a href="#connexion" data-i="➜">Se connecter</a><a href="#inscription" data-i="＋">Créer un compte</a></nav></header>
+<header>
+  <a href="#accueil" class="logo">Metanoïa</a>
+  <nav aria-label="Navigation">
+    <a href="#accueil">Accueil</a>
+    <a href="#inscription">Créer un compte</a>
+  </nav>
+</header>
+
 <main>
-<p id="msg" role="status" hidden></p>
+  <p id="msg" role="status" hidden></p>
 
-<section id="accueil">
-<div class="banniere-harcelement">
-  <img src="https://raw.githubusercontent.com/buildorastudio2023/Metano-a/refs/heads/main/image.png" alt="Campagne de sensibilisation contre le harcèlement">
-  <a class="btn banniere-cta" href="https://buildorastudio2023.github.io/STOP-HARCELEMENT/" target="_blank" rel="noopener noreferrer">Stop harcèlement</a>
-</div>
-<div class="hero"><div>
-<h1>Votre identité Metanoïa, au même endroit.</h1>
-<p>Un compte personnel pour retrouver vos informations, les tenir à jour et accéder aux services de la plateforme.</p>
-<div class="actions"><a class="btn" href="#inscription">Créer un compte</a><a class="btn second" href="#connexion">J’ai déjà un compte</a></div>
-</div>
-<div class="carte" aria-hidden="true"><b>Metanoïa</b><div class="puce"></div><span>Carte de membre</span><strong>Votre prénom</strong><span>N° attribué : ••••••</span></div>
-</div>
-<h2>Rejoindre en trois étapes</h2>
-<ol class="grille"><li><h3>Choisissez votre code</h3><p>Ce code personnel vous servira à vous connecter.</p></li>
-<li><h3>Créez votre compte</h3><p>Indiquez prénom et date de naissance, puis confirmez.</p></li>
-<li><h3>Gardez votre numéro</h3><p>Il est généré automatiquement : copiez-le.</p></li></ol>
-<h2>Dans votre espace</h2>
-<div class="grille"><article><h3>Votre fiche</h3><p>Prénom, numéro, identifiant et dates réunis.</p></article>
-<article><h3>Vos modifications</h3><p>Corrigez vos informations quand elles changent.</p></article>
-<article><h3>Votre choix</h3><p>Supprimez votre compte, après confirmation.</p></article></div>
-<h2>Bientôt sur Metanoïa</h2>
-<div class="grille"><article class="futur"><h3>CNIE</h3><p>Module à venir.</p></article><article class="futur"><h3>Metos</h3><p>Consultez votre solde dans votre espace.</p></article><article class="futur"><h3>Autres services</h3><p>La plateforme s’enrichira par étapes.</p></article></div>
-<h2>Questions fréquentes</h2>
-<details><summary>Quelles informations sont demandées ?</summary><p>Email, prénom, date de naissance et code personnel. Votre numéro est généré automatiquement.</p></details>
-<details><summary>Puis-je les modifier ?</summary><p>Oui, depuis votre espace personnel.</p></details>
-<details><summary>Pourquoi suis-je déconnecté après un rechargement ?</summary><p>Votre connexion n’est pas enregistrée dans le navigateur.</p></details>
-</section>
+  <section id="accueil">
+    <div class="banniere">
+      <img src="https://raw.githubusercontent.com/buildorastudio2023/Metano-a/refs/heads/main/image.png" alt="Campagne de sensibilisation contre le harcèlement">
+      <a class="btn" href="https://buildorastudio2023.github.io/STOP-HARCELEMENT/" target="_blank" rel="noopener noreferrer">Stop harcèlement</a>
+    </div>
+    <div class="carte" aria-hidden="true">
+      <b>Metanoïa</b>
+      <div class="puce"></div>
+      <span>Carte de membre</span>
+      <strong>Votre prénom</strong>
+      <span>N° attribué : ••••••</span>
+    </div>
+  </section>
 
-<section id="inscription" hidden>
-<h2>Créer un compte</h2>
-<form id="f-inscription">
-<label>Email<input name="email" type="email" required autocomplete="email"></label>
-<label>Prénom<input name="prenom" required autocomplete="given-name"></label>
-<label>Date de naissance<input name="date_naissance" required inputmode="numeric" maxlength="10" placeholder="JJ/MM/AAAA"></label>
-<label>Code personnel<input name="code" type="password" required autocomplete="new-password"></label>
-<label>Confirmez le code<input name="confirmation" type="password" required autocomplete="new-password"></label>
-<button class="btn">Créer mon compte</button>
-</form>
-</section>
-
-<section id="connexion" hidden>
-<h2>Se connecter</h2>
-<form id="f-connexion">
-<label>Email ou numéro attribué<input name="identifiant" required autocomplete="username"></label>
-<label>Code personnel<input name="code" type="password" required autocomplete="current-password"></label>
-<button class="btn">Se connecter</button>
-</form>
-</section>
-
-<section id="espace" hidden>
-<div class="solde"><div class="qui"><span id="avatar" aria-hidden="true"></span><div><h2 id="bonjour"></h2><small id="num"></small></div></div>
-<small>Solde disponible</small><p id="montant">…</p><button type="button" id="oeil">Masquer le solde</button></div>
-<p id="direct">Synchronisation en cours…</p>
-<div class="raccourcis"><button type="button" data-i="⇄" data-clic="[data-vue=rip]">Virement</button><button type="button" data-i="⧉" data-clic="#copier-numero">Copier n°</button><button type="button" data-i="✎" data-clic="[data-vue=compte]">Modifier</button><button type="button" data-i="↺" data-clic="[data-vue=histo]">Activité</button><button type="button" data-i="⏻" data-clic="#sortir">Quitter</button></div>
-<div class="onglets" role="group" aria-label="Espace membre"><button data-vue="profil" data-i="◉">Mon identité</button><button data-vue="rip" data-i="⇄">RIP</button><button data-vue="compte" data-i="✎">Gérer mon compte</button><button data-vue="histo" data-i="↺">Historique</button><button data-vue="services" data-i="▦">Services</button></div>
-<div data-panneau="profil">
-<dl id="fiche"></dl>
-<button id="copier-numero" class="btn">Copier mon numéro</button>
-<div class="bloc-qr">
-  <p>QR code de mon numéro attribué</p>
-  <div id="qr-profil" class="qr-cadre" aria-label="QR code du numéro attribué"></div>
-</div>
-</div>
-<div data-panneau="rip" hidden>
-<button type="button" class="btn" id="generer" hidden>Générer mon RIP</button>
-<div id="avec-rip" hidden><p>Mon RIP</p><p id="rip"></p><button type="button" id="copier-rip">Copier mon RIP</button>
-<h3>Payer un membre</h3><form id="f-payer">
-<label>Type<select name="type"><option value="virement">Virement</option><option value="achat">Achat interne</option></select></label>
-<label>RIP du destinataire (15 chiffres)<input name="rip" required inputmode="numeric" pattern="[0-9]{15}" maxlength="15"></label>
-<label>Montant en Metos<input name="montant" type="number" min="0.01" step="0.01" required></label>
-<label>Motif<input name="libelle" maxlength="80"></label>
-<button class="btn">Payer</button></form>
-<h3>Mes opérations</h3><ul id="operations" class="liste"></ul></div></div>
-<div data-panneau="compte" hidden><form id="f-modif">
-<label>Email<input name="email" type="email" required autocomplete="email"></label>
-<label>Prénom<input name="prenom" required></label>
-<label>Date de naissance<input name="date_naissance" required inputmode="numeric" maxlength="10" placeholder="JJ/MM/AAAA"></label>
-<label>Nouveau code (vide : inchangé)<input name="code" type="password" autocomplete="new-password"></label>
-<button class="btn">Enregistrer</button></form>
-<h3>Zone sensible</h3><p>La suppression est définitive.</p><button id="supprimer" class="danger">Supprimer mon compte</button></div>
-<div data-panneau="histo" hidden><ul id="histo" aria-live="polite"></ul></div>
-<div data-panneau="services" hidden><div class="grille"><article class="futur"><h3>CNIE</h3><p>Module à venir.</p></article><article class="futur"><h3>Metos</h3><p>Votre solde s’affiche en haut de votre espace.</p></article><article class="futur"><h3>Autres services</h3><p>Aucun service activé pour le moment.</p></article></div></div>
-<div class="actions"><button id="sortir">Se déconnecter</button></div>
-<dialog id="nouveau"><h3>Compte créé</h3><p>Voici votre numéro de membre. Conservez-le : il est demandé à chaque connexion.</p>
-<p id="numero-genere"></p>
-<div class="bloc-qr"><div id="qr-nouveau" class="qr-cadre" aria-label="QR code du numéro généré"></div></div>
-<p id="copie" role="status"></p>
-<div class="actions"><button type="button" class="btn" id="copier-nouveau">Copier le numéro</button><button type="button" id="continuer">Continuer</button></div></dialog>
-<dialog id="confirm"><p>Supprimer définitivement votre compte ?</p>
-<form method="dialog" class="actions"><button value="non">Annuler</button><button value="oui" class="danger">Supprimer</button></form></dialog>
-</section>
+  <section id="inscription" hidden>
+    <h2>Créer un compte</h2>
+    <form id="f-inscription">
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Prénom<input name="prenom" required autocomplete="given-name"></label>
+      <label>Date de naissance<input name="date_naissance" required inputmode="numeric" maxlength="10" placeholder="JJ/MM/AAAA"></label>
+      <label>Code personnel<input name="code" type="password" required autocomplete="new-password"></label>
+      <label>Confirmez le code<input name="confirmation" type="password" required autocomplete="new-password"></label>
+      <button class="btn">Créer mon compte</button>
+    </form>
+  </section>
 </main>
+
 <footer><span>Metanoïa</span><button type="button" id="relire">Vos données</button></footer>
-<dialog id="email-requis"><h3>Ajoutez votre email</h3><p>Il est désormais obligatoire et vous permettra aussi de vous connecter.</p>
-<p id="erreur-email" role="alert"></p><form id="f-email"><label>Email<input name="email" type="email" required autocomplete="email"></label>
-<button class="btn">Enregistrer et continuer</button><button type="button" id="annuler-email">Annuler la connexion</button></form></dialog>
-<dialog id="avis" aria-labelledby="avis-titre"><h2 id="avis-titre">Vos données chez Metanoïa</h2>
-<p>Les informations de votre compte sont enregistrées dans la base de données de Metanoïa, hébergée par notre prestataire technique Supabase.</p>
-<p>Elles ne sont ni vendues ni partagées avec une autre organisation. Nous nous engageons à les traiter de façon confidentielle.</p>
-<form method="dialog" class="actions"><button class="btn">J’ai compris</button></form></dialog>
+
+<dialog id="nouveau">
+  <h3>Compte créé</h3>
+  <p>Voici votre numéro de membre. Notez-le bien avant de fermer.</p>
+  <p id="numero-genere"></p>
+  <div id="qr-nouveau" aria-label="QR code du numéro"></div>
+  <p id="copie" role="status"></p>
+  <div class="actions">
+    <button type="button" class="btn" id="copier-nouveau">Copier le numéro</button>
+    <button type="button" id="continuer">Terminer</button>
+  </div>
+</dialog>
+
+<dialog id="avis" aria-labelledby="avis-titre">
+  <h3 id="avis-titre">Vos données chez Metanoïa</h3>
+  <p>Les informations de votre compte sont enregistrées dans la base de données de Metanoïa, hébergée par notre prestataire technique Supabase.</p>
+  <p>Elles ne sont ni vendues ni partagées avec une autre organisation. Nous nous engageons à les traiter de façon confidentielle.</p>
+  <form method="dialog" class="actions"><button class="btn">J’ai compris</button></form>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
 <script>
-// Clé « publishable » : publique par conception. Ne mettez jamais ici une clé secrète (sb_secret_… ou service_role).
-window.CONFIG = {
-  VITE_SUPABASE_URL: "https://dgcskfdloxrmduppcbgq.supabase.co",
-  VITE_SUPABASE_ANON_KEY: "sb_publishable_wc0pqPTz1G2Ej6iYSfQuIQ_rk43zIro"
-};
-</script>
-<script>
+// Clé « publishable » : publique. Ne mettez jamais ici une clé secrète (sb_secret_… ou service_role).
+const URL_BASE = 'https://dgcskfdloxrmduppcbgq.supabase.co';
+const CLE = 'sb_publishable_wc0pqPTz1G2Ej6iYSfQuIQ_rk43zIro';
+
 const $ = s => document.querySelector(s);
-const { VITE_SUPABASE_URL: url, VITE_SUPABASE_ANON_KEY: key } = window.CONFIG;
-const db = url && key && window.supabase ? window.supabase.createClient(url, key, { auth: { persistSession: false } }) : null;
-// Identifiant gardé en mémoire seulement : recharger la page déconnecte.
-let secret = null, attente = '', montant = null, masque = false, moi = null, fiche = null, canal = null;
+const db = window.supabase ? window.supabase.createClient(URL_BASE, CLE, { auth: { persistSession: false } }) : null;
 
 function message(texte, erreur) {
-  const m = $('#msg'); m.textContent = texte; m.hidden = !texte; m.className = erreur ? 'err' : '';
-  clearTimeout(message.t);
-  if (texte && !erreur) message.t = setTimeout(() => m.hidden = true, 5000);
+  const m = $('#msg');
+  m.textContent = texte;
+  m.hidden = !texte;
+  m.className = erreur ? 'err' : '';
 }
+
+// Transforme JJ/MM/AAAA en AAAA-MM-JJ, ou renvoie null si la date n'existe pas
 function versISO(saisie) {
   const r = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(saisie.trim());
   if (!r) return null;
-  const [, j, m, a] = r, d = new Date(Date.UTC(+a, m - 1, +j));
+  const [, j, m, a] = r;
+  const d = new Date(Date.UTC(+a, m - 1, +j));
   if (d.getUTCDate() !== +j || d.getUTCMonth() !== m - 1) return null;
-  const n = new Date(), auj = Date.UTC(n.getFullYear(), n.getMonth(), n.getDate());
-  return +a >= 1900 && d <= auj ? `${a}-${m}-${j}` : null;
+  return +a >= 1900 && d <= new Date() ? `${a}-${m}-${j}` : null;
 }
-const versFR = iso => iso ? iso.slice(0, 10).split('-').reverse().join('/') : '';
-const quand = v => v ? new Date(v).toLocaleString('fr-FR') : 'Non disponible';
 
 function traduire(e) {
   const t = `${e.message} ${e.details}`;
-  if (e.code === '23505' && /email/.test(t)) return 'Cet email est déjà utilisé.';
-  if (e.code === '23505') return /numero/.test(t) ? 'Ce numéro attribué est déjà utilisé.' : /code/.test(t) ? 'Ce code ne peut pas être utilisé, choisissez-en un autre.' : 'Ce compte existe déjà.';
-  if (e.code === '23514' || e.code === '23502') return 'Une information ne respecte pas les règles de saisie. Vérifiez les champs.';
+  if (e.code === '23505') {
+    if (/email/.test(t)) return 'Cet email est déjà utilisé.';
+    if (/code/.test(t)) return 'Ce code ne peut pas être utilisé, choisissez-en un autre.';
+    return 'Ce compte existe déjà.';
+  }
+  if (['23514', '23502', '22P02'].includes(e.code)) return 'Une information ne respecte pas les règles de saisie.';
   if (e.code === '42501') return 'Cette opération n’est pas autorisée par la base.';
   return 'La communication avec la base a échoué. Vérifiez votre connexion et réessayez.';
 }
 
+// Navigation entre les deux pages
 function route() {
-  let page = location.hash.slice(1) || 'accueil';
-  if (!['accueil', 'inscription', 'connexion', 'espace'].includes(page)) page = 'accueil';
-  if (moi) page = 'espace'; else if (page === 'espace') page = 'connexion';
+  const page = location.hash === '#inscription' ? 'inscription' : 'accueil';
   document.querySelectorAll('section').forEach(s => s.hidden = s.id !== page);
-  $('#nav').hidden = !!moi;
+  document.querySelectorAll('nav a').forEach(a =>
+    a.hash === '#' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  message('');
+  scrollTo(0, 0);
 }
-
-function genererQR(cible, texte) {
-  const el = $(cible);
-  if (!el) return;
-  el.replaceChildren();
-  if (!texte || !window.QRCode) return;
-  new QRCode(el, {
-    text: String(texte),
-    width: 148,
-    height: 148,
-    colorDark: '#080d18',
-    colorLight: '#ffffff',
-    correctLevel: QRCode.CorrectLevel.M
-  });
-}
-
-function afficher(p, remplir) {
-  const avant = fiche; fiche = p;
-  $('#avatar').textContent = (p.prenom || '?')[0].toUpperCase(); $('#num').textContent = p.numero_attribue;
-  $('#bonjour').textContent = `Bonjour ${p.prenom}`;
-  genererQR('#qr-profil', p.numero_attribue);
-  const lignes = {
-    'Email': p.email, 'Prénom': p.prenom, 'Numéro attribué': p.numero_attribue, 
-    'Date de naissance': p.date_naissance_fr || versFR(p.date_naissance),
-    'Date d’inscription': quand(p.created_at || p.date_inscription || p.date_creation),
-    'Dernière mise à jour': quand(p.updated_at), 'État du compte': 'Actif'
-  };
-  $('#fiche').replaceChildren(...Object.entries(lignes).map(([k, v]) => {
-    const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
-    dt.textContent = k; dd.textContent = v; d.append(dt, dd); return d;
-  }));
-  // Ne pas écraser un champ que le membre est en train de modifier.
-  const f = $('#f-modif').elements;
-  const valeurs = x => ({ email: x.email, prenom: x.prenom, date_naissance: versFR(x.date_naissance) });
-  const anciennes = avant && valeurs(avant);
-  for (const [k, v] of Object.entries(valeurs(p))) if (remplir || f[k].value === anciennes?.[k]) f[k].value = v;
-}
-
-function quitter(texte) {
-  if (canal) db.removeChannel(canal);
-  canal = moi = fiche = secret = montant = null; attente = ''; $('#f-payer').reset(); $('#operations').replaceChildren(); $('#rip').textContent = ''; $('#generer').hidden = $('#avec-rip').hidden = true; peindre('…'); $('#num').textContent = $('#avatar').textContent = '';
-  $('#qr-profil').replaceChildren(); $('#qr-nouveau').replaceChildren();
-  $('#histo').replaceChildren(); $('#direct').textContent = 'Synchronisation en cours…';
-  $('#f-modif').reset(); $('#fiche').replaceChildren(); $('#bonjour').textContent = '';
-  location.hash = 'connexion'; route(); message(texte);
-}
-
-async function charger(remplir) {
-  const id = moi;
-  if (!id) return;
-  const { data, error } = await db.from('personnes_v').select('*').eq('id', id).maybeSingle();
-  if (moi !== id) return;
-  if (error) return message(traduire(error), true);
-  if (!data) return quitter('Compte introuvable : il a peut-être été supprimé.');
-  const { code, ...sansCode } = data;
-  // La vue d'origine n'inclut pas la colonne email : on la lit dans la table.
-  const plus = await db.from('personnes').select('email,suspendu_le,suspendu_jusqua').eq('id', id).maybeSingle();
-  if (moi !== id) return;
-  const s = plus.data;
-  if (s?.suspendu_le && (!s.suspendu_jusqua || new Date(s.suspendu_jusqua) > new Date()))
-    return quitter(s.suspendu_jusqua ? `Compte suspendu jusqu’au ${quand(s.suspendu_jusqua)}.` : 'Compte suspendu jusqu’à sa réactivation.');
-  sansCode.email = plus.data?.email || '';
-  afficher(sansCode, remplir);
-  solde();
-}
-
-async function ouvrir(id, texte) {
-  moi = id; fiche = null; onglet('profil'); location.hash = 'espace'; route(); message('Chargement de votre espace…');
-  await charger(true);
-  if (!moi) return;
-  message(texte);
-  canal = db.channel('personnes-' + id)
-    .on('postgres_changes', { event: '*', schema: 'public', table: 'personnes' }, ev => {
-      if (ev.eventType === 'DELETE') { if (ev.old.id === moi) quitter('Ce compte a été supprimé.'); }
-      else if (ev.new.id === moi) { charger(); if (!$('#histo').parentElement.hidden) historique(); }
-    })
-    // À chaque (ré)abonnement, on relit la fiche pour rattraper les changements manqués.
-    .subscribe(etat => {
-      $('#direct').textContent = etat === 'SUBSCRIBED' ? 'Synchronisation active' : 'Synchronisation interrompue';
-      if (etat === 'SUBSCRIBED') charger();
-      if (etat === 'CHANNEL_ERROR') message('Synchronisation interrompue, nouvelle tentative en cours.', true);
-    });
-}
-
-function soumettre(sel, action) {
-  $(sel).addEventListener('submit', async ev => {
-    ev.preventDefault();
-    if (!db) return message('Site non configuré : renseignez config.js.', true);
-    const form = ev.target, bouton = form.querySelector('.btn');
-    bouton.disabled = true; message('Traitement en cours…');
-    try { await action(Object.fromEntries(new FormData(form)), form); }
-    catch { message(traduire({}), true); }
-    finally { bouton.disabled = false; }
-  });
-}
-const dateInvalide = () => message('Date invalide. Format JJ/MM/AAAA, entre le 01/01/1900 et aujourd’hui.', true);
-
-soumettre('#f-inscription', async (v, form) => {
-  const date = versISO(v.date_naissance);
-  if (!date) return dateInvalide();
-  if (v.code !== v.confirmation) return message('Les deux codes ne correspondent pas.', true);
-  const prenom = v.prenom.trim(), email = v.email.trim().toLowerCase();
-  if (!prenom || !email) return message('Remplissez tous les champs.', true);
-  // Numéro de création = nombre de comptes + 1 ; en cas de doublon, on essaie le suivant.
-  const { count, error: erreurCompte } = await db.from('personnes').select('id', { count: 'exact', head: true });
-  if (erreurCompte) return message(traduire(erreurCompte), true);
-  let data, error, numero;
-  for (let essai = 1; essai <= 5; essai++) {
-    const hasard = crypto.getRandomValues(new Uint32Array(1))[0] % 100 + 1;
-    numero = `META-${date.slice(0, 4)}-${date.slice(8, 10)}-${hasard}-${(count || 0) + essai}`;
-    ({ data, error } = await db.from('personnes')
-      .insert({ email, prenom, numero_attribue: numero, code: v.code, date_naissance: date }).select('id').single());
-    if (!error || error.code !== '23505' || !/numero/.test(`${error.message} ${error.details}`)) break;
-  }
-  if (error) return message(error.code === '22P02' || error.code === '23514'
-    ? 'La base refuse l’inscription : vérifiez qu’elle accepte le format META- pour le numéro.' : traduire(error), true);
-  form.reset();
-  secret = { numero, code: v.code };
-  await ouvrir(data.id, '');
-  $('#numero-genere').textContent = numero;
-  genererQR('#qr-nouveau', numero);
-  $('#copie').textContent = '';
-  $('#nouveau').showModal();
-});
-
-let enAttente = null; // compte vérifié mais sans email : pas d'accès avant de l'avoir saisi
-soumettre('#f-connexion', async (v, form) => {
-  const saisie = v.identifiant.trim(), parEmail = saisie.includes('@');
-  const { data, error } = await db.from('personnes').select('id,email,numero_attribue')
-    .eq(parEmail ? 'email' : 'numero_attribue', parEmail ? saisie.toLowerCase() : saisie.replace(/^meta-/i, 'META-'))
-    .eq('code', v.code).maybeSingle();
-  if (error && error.code !== '22P02') return message(traduire(error), true);
-  if (!data) return message('Identifiant ou code incorrect. Réessayez.', true);
-  const compte = { id: data.id, numero: data.numero_attribue, code: v.code };
-  form.reset();
-  if (!data.email) { enAttente = compte; message(''); return $('#email-requis').showModal(); }
-  await entrer(compte);
-});
-async function entrer({ id, numero, code }) {
-  secret = { numero, code };
-  await ouvrir(id, 'Connexion réussie.');
-}
-soumettre('#f-email', async v => {
-  const compte = enAttente, email = v.email.trim().toLowerCase(), erreur = t => { $('#erreur-email').textContent = t; message(''); };
-  if (!compte) return;
-  const { data, error } = await db.from('personnes').update({ email }).eq('id', compte.id).select('id');
-  if (error) return erreur(traduire(error));
-  if (!data.length) return erreur('La base a refusé l’enregistrement.');
-  $('#email-requis').close();
-  await entrer(compte);
-});
-$('#annuler-email').onclick = () => $('#email-requis').close();
-$('#email-requis').addEventListener('close', () => { enAttente = null; $('#f-email').reset(); $('#erreur-email').textContent = ''; });
-
-soumettre('#f-modif', async (v, form) => {
-  if (!fiche) return message('Fiche non chargée. Reconnectez-vous.', true);
-  const date = versISO(v.date_naissance);
-  if (!date) return dateInvalide();
-  const champs = {}, prenom = v.prenom.trim(), email = v.email.trim().toLowerCase();
-  if (!prenom || !email) return message('Remplissez tous les champs.', true);
-  if (prenom !== fiche.prenom) champs.prenom = prenom;
-  if (email !== (fiche.email || '')) champs.email = email;
-  if (date !== fiche.date_naissance?.slice(0, 10)) champs.date_naissance = date;
-  if (v.code) champs.code = v.code;
-  if (!Object.keys(champs).length) return message('Aucune modification à enregistrer.');
-  const { data, error } = await db.from('personnes').update(champs).eq('id', moi).select('id');
-  if (error) return message(traduire(error), true);
-  if (!data.length) return message('Modification refusée ou compte introuvable.', true);
-  if (champs.code && secret) secret.code = champs.code;
-  form.elements.code.value = '';
-  await charger(true);
-  message('Modifications enregistrées.');
-});
-
-$('#sortir').onclick = () => quitter('Vous êtes déconnecté.');
-$('#supprimer').onclick = () => { $('#confirm').returnValue = ''; $('#confirm').showModal(); };
-$('#confirm').addEventListener('close', async () => {
-  if ($('#confirm').returnValue !== 'oui') return;
-  const { data, error } = await db.from('personnes').delete().eq('id', moi).select('id');
-  if (error) return message(traduire(error), true);
-  if (!data.length) return message('Suppression refusée par la base.', true);
-  quitter('Compte supprimé.');
-});
 addEventListener('hashchange', route);
-addEventListener('online', () => charger());
 route();
-if (!db) message('Site non configuré : renseignez l’URL et la clé anon dans config.js.', true);
 
-// Message affiché à la première visite (seul ce choix est mémorisé).
+// Inscription
+$('#f-inscription').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  if (!db) return message('Le service ne répond pas. Rechargez la page.', true);
+  const form = ev.target;
+  const v = Object.fromEntries(new FormData(form));
+  const date = versISO(v.date_naissance);
+  const prenom = v.prenom.trim();
+  const email = v.email.trim().toLowerCase();
+
+  if (!date) return message('Date invalide. Format JJ/MM/AAAA.', true);
+  if (!prenom || !email) return message('Remplissez tous les champs.', true);
+  if (v.code !== v.confirmation) return message('Les deux codes ne correspondent pas.', true);
+
+  const bouton = form.querySelector('.btn');
+  bouton.disabled = true;
+  message('Création du compte…');
+  try {
+    const { count, error: erreurCompte } = await db.from('personnes').select('id', { count: 'exact', head: true });
+    if (erreurCompte) return message(traduire(erreurCompte), true);
+
+    let error, numero;
+    // Si le numéro existe déjà, on essaie le suivant
+    for (let essai = 1; essai <= 5; essai++) {
+      const hasard = crypto.getRandomValues(new Uint32Array(1))[0] % 100 + 1;
+      numero = `META-${date.slice(0, 4)}-${date.slice(8, 10)}-${hasard}-${(count || 0) + essai}`;
+      ({ error } = await db.from('personnes')
+        .insert({ email, prenom, numero_attribue: numero, code: v.code, date_naissance: date }));
+      if (!error || error.code !== '23505' || !/numero/.test(`${error.message} ${error.details}`)) break;
+    }
+    if (error) return message(traduire(error), true);
+
+    form.reset();
+    message('');
+    $('#numero-genere').textContent = numero;
+    $('#copie').textContent = '';
+    $('#qr-nouveau').replaceChildren();
+    if (window.QRCode) new QRCode($('#qr-nouveau'), { text: numero, width: 148, height: 148 });
+    $('#nouveau').showModal();
+  } catch {
+    message(traduire({}), true);
+  } finally {
+    bouton.disabled = false;
+  }
+});
+
+// Fenêtre « Compte créé »
+$('#continuer').onclick = () => $('#nouveau').close();
+$('#nouveau').addEventListener('close', () => location.hash = 'accueil');
+$('#copier-nouveau').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('#numero-genere').textContent);
+    $('#copie').textContent = 'Numéro copié.';
+  } catch {
+    $('#copie').textContent = 'Copie impossible. Sélectionnez le numéro à la main.';
+  }
+};
+
+// Bouton pour afficher le code
+document.querySelectorAll('input[type=password]').forEach(champ => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'voir';
+  b.textContent = 'Afficher le code';
+  b.onclick = () => {
+    const cache = champ.type === 'password';
+    champ.type = cache ? 'text' : 'password';
+    b.textContent = cache ? 'Masquer le code' : 'Afficher le code';
+  };
+  champ.parentElement.after(b);
+});
+
+// Ajoute les / tout seul dans la date
+$('[name=date_naissance]').addEventListener('input', ev => {
+  const champ = ev.target;
+  if (ev.inputType?.startsWith('delete')) return;
+  const c = champ.value.replace(/\D/g, '').slice(0, 8);
+  champ.value = [c.slice(0, 2), c.slice(2, 4), c.slice(4)].filter(Boolean).join('/');
+});
+
+$('#msg').onclick = () => message('');
+
+// Message sur les données à la première visite
 const avis = $('#avis');
 let vu = false;
 try { vu = localStorage.getItem('metanoia-avis') === 'vu'; } catch {}
 if (!vu) avis.showModal();
 avis.addEventListener('close', () => { try { localStorage.setItem('metanoia-avis', 'vu'); } catch {} });
 $('#relire').onclick = () => avis.showModal();
-
-function onglet(nom) {
-  document.querySelectorAll('[data-panneau]').forEach(p => p.hidden = p.dataset.panneau !== nom);
-  document.querySelectorAll('[data-vue]').forEach(b => b.setAttribute('aria-pressed', b.dataset.vue === nom));
-  if (nom === 'histo') historique();
-}
-function ligne(texte) { const li = document.createElement('li'); li.textContent = texte; return li; }
-// Seules les lignes du membre connecté sont demandées (colonne supposée : personne_id).
-async function historique() {
-  const id = moi, liste = $('#histo');
-  if (!id) return;
-  if (!liste.children.length) liste.replaceChildren(ligne('Chargement…'));
-  const { data, error } = await db.from('personnes_historique').select('*').eq('personne_id', id).limit(100);
-  if (moi !== id) return;
-  if (error) return liste.replaceChildren(ligne('Historique indisponible : accès refusé ou structure différente.'));
-  const noms = { INSERT: 'Création du compte', UPDATE: 'Modification', DELETE: 'Suppression' };
-  const dateDe = x => x.modifie_le || x.date_modification || x.changed_at || x.created_at || '';
-  data.sort((a, b) => String(dateDe(b)).localeCompare(String(dateDe(a))));
-  liste.replaceChildren(...(data.length ? data.map(x => {
-    const op = x.operation || x.action;
-    return ligne(`${noms[op] || op || 'Opération'}, le ${quand(dateDe(x))}`);
-  }) : [ligne('Aucun événement pour le moment.')]));
-}
-document.querySelectorAll('[data-vue]').forEach(b => b.onclick = () => onglet(b.dataset.vue));
-document.querySelectorAll('input[type=password]').forEach(champ => {
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'voir'; b.textContent = 'Afficher le code';
-  b.onclick = () => { const cache = champ.type === 'password'; champ.type = cache ? 'text' : 'password'; b.textContent = cache ? 'Masquer le code' : 'Afficher le code'; };
-  champ.parentElement.after(b);
-});
-document.querySelectorAll('[name=date_naissance]').forEach(champ => champ.addEventListener('input', ev => {
-  if (ev.inputType?.startsWith('delete') || champ.selectionStart !== champ.value.length) return;
-  const c = champ.value.replace(/\D/g, '').slice(0, 8);
-  champ.value = [c.slice(0, 2), c.slice(2, 4), c.slice(4)].filter(Boolean).join('/');
-}));
-async function copier(texte, zone) {
-  let ok = true;
-  try { await navigator.clipboard.writeText(texte); } catch { ok = false; }
-  const t = ok ? 'Numéro copié.' : 'Copie impossible. Sélectionnez le numéro à la main.';
-  if (zone) zone.textContent = t; else message(t, !ok);
-}
-$('#copier-nouveau').onclick = () => copier($('#numero-genere').textContent, $('#copie'));
-$('#copier-numero').onclick = () => copier(String(fiche?.numero_attribue ?? ''));
-$('#continuer').onclick = () => $('#nouveau').close();
-document.querySelectorAll('[data-clic]').forEach(b => b.onclick = () => $(b.dataset.clic).click());
-function marquer() {
-  document.querySelectorAll('#nav a').forEach(a => a.hash === (location.hash || '#accueil') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-}
-addEventListener('hashchange', () => { marquer(); scrollTo(0, 0); });
-marquer();
-// Le solde est la colonne « solde » de la fiche dans public.personnes.
-function peindre(texte) { montant = texte; $('#montant').textContent = masque ? '••••••' : texte; }
-async function solde() {
-  const id = moi;
-  if (!id) return;
-  const { data, error } = await db.from('personnes').select('solde,rip').eq('id', id).maybeSingle();
-  if (moi !== id) return;
-  if (!error && data) {
-    $('#rip').textContent = data.rip || '';
-    $('#generer').hidden = !!data.rip; $('#avec-rip').hidden = !data.rip;
-    if (data.rip) operations();
-  }
-  peindre(error || !data ? 'Indisponible' : `${Number(data.solde).toLocaleString('fr-FR', { minimumFractionDigits: 2 })} Metos`);
-}
-$('#oeil').onclick = () => { masque = !masque; $('#oeil').textContent = masque ? 'Afficher le solde' : 'Masquer le solde'; peindre(montant); };
-const auth = () => ({ p_numero: secret.numero, p_code: secret.code });
-const refus = e => e.code === 'P0001' ? e.message : traduire(e);
-async function operations() {
-  const id = moi;
-  if (!id || !secret) return;
-  const { data, error } = await db.rpc('mes_operations', auth());
-  if (moi !== id) return;
-  $('#operations').replaceChildren(...(error ? [ligne('Opérations indisponibles.')] : !data.length ? [ligne('Aucune opération.')] : data.map(o =>
-    ligne(`${o.type === 'achat' ? 'Achat' : 'Virement'} ${o.montant > 0 ? '+' : ''}${Number(o.montant).toLocaleString('fr-FR')} Metos, RIP ${o.autre}${o.libelle ? ', ' + o.libelle : ''}, le ${quand(o.le)}`))));
-}
-$('#generer').onclick = async () => {
-  if (!secret) return;
-  $('#generer').disabled = true;
-  const { error } = await db.rpc('generer_mon_rip', auth());
-  $('#generer').disabled = false;
-  if (error) return message(refus(error), true);
-  await solde(); message('Votre RIP est créé.');
-};
-$('#copier-rip').onclick = async () => {
-  try { await navigator.clipboard.writeText($('#rip').textContent); message('RIP copié.'); }
-  catch { message('Copie impossible. Sélectionnez le RIP à la main.', true); }
-};
-soumettre('#f-payer', async (v, form) => {
-  if (!secret) return;
-  // Un virement est immédiat et sans retour : un second appui confirme.
-  const demande = JSON.stringify(v);
-  if (attente !== demande) { attente = demande; return message(`Appuyez encore sur Payer pour envoyer ${v.montant} Metos au RIP ${v.rip}.`, true); }
-  attente = '';
-  const { error } = await db.rpc('payer', { ...auth(), p_rip: v.rip, p_montant: Number(v.montant), p_type: v.type, p_libelle: v.libelle });
-  if (error) return message(refus(error), true);
-  form.reset(); await solde(); message('Paiement envoyé.');
-});
-$('#msg').onclick = () => message('');
 </script>
 </body>
 </html>

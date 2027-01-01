@@ -10,16 +10,16 @@
 <style>
 :root {
   color-scheme: dark;
-  --fond: #080d18;
-  --surface: #0f1626;
-  --surface-2: #141d31;
+  --fond: #1c130e;
+  --surface: #271b14;
+  --surface-2: #31231a;
   --bord: rgba(255, 255, 255, 0.085);
   --bord-fort: rgba(255, 255, 255, 0.16);
-  --accent: #3b66f5;
-  --accent-hover: #4e76ff;
-  --accent-doux: rgba(59, 102, 245, 0.14);
-  --texte: #f1f4fa;
-  --gris: #94a1b8;
+  --accent: #a8673a;
+  --accent-hover: #bd7a49;
+  --accent-doux: rgba(168, 103, 58, 0.2);
+  --texte: #f6eee6;
+  --gris: #bfa995;
   --danger: #f27488;
   --ombre: 0 24px 48px -18px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
@@ -35,7 +35,7 @@ body {
   font: 400 15px/1.62 Sora, system-ui, sans-serif;
   color: var(--texte);
   background:
-    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(36, 62, 128, 0.28), transparent 70%),
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(130, 80, 45, 0.3), transparent 70%),
     var(--fond);
   -webkit-font-smoothing: antialiased;
 }
@@ -107,19 +107,20 @@ h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; letter-spacing: -0
 .grand { font-size: 1rem; padding: 15px 30px; }
 
 .harcelement {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
   align-items: center;
-  gap: 16px;
-  max-width: 460px;
+  max-width: 820px;
   margin: 0 auto;
-  padding: 10px;
+  padding: 14px;
   background: var(--surface);
   border: 1px solid var(--bord);
-  border-radius: 12px;
-  font-size: 0.86rem;
+  border-radius: 16px;
 }
-.harcelement img { width: 96px; height: 60px; flex: none; object-fit: cover; border-radius: 8px; }
-.harcelement a { color: var(--gris); }
+/* image entière, sans recadrage */
+.harcelement img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.harcelement p { font-size: 0.92rem; }
 
 .carte {
   aspect-ratio: 1.586;
@@ -132,8 +133,8 @@ h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; letter-spacing: -0
   flex-direction: column;
   justify-content: space-between;
   background:
-    linear-gradient(145deg, rgba(59, 102, 245, 0.22), transparent 48%),
-    linear-gradient(160deg, #17233f, #0d1424 65%, #090e1a);
+    linear-gradient(145deg, rgba(214, 158, 110, 0.25), transparent 48%),
+    linear-gradient(160deg, #5a3a26, #3b271a 65%, #241710);
   border: 1px solid var(--bord-fort);
   box-shadow: var(--ombre);
 }
@@ -143,7 +144,7 @@ h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; letter-spacing: -0
   width: 44px;
   height: 32px;
   border-radius: 6px;
-  background: linear-gradient(135deg, #d7dfed, #8a97b0 55%, #5c6880);
+  background: linear-gradient(135deg, #ecd9a8, #b8934f 55%, #86642f);
 }
 
 /* Formulaire et boutons */
@@ -171,7 +172,7 @@ input {
   min-width: 0;
 }
 input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-doux); }
-button:focus-visible, a:focus-visible { outline: 2px solid #8fb0ff; outline-offset: 2px; }
+button:focus-visible, a:focus-visible { outline: 2px solid #e0a97c; outline-offset: 2px; }
 
 button, .btn {
   font: 600 0.9rem Sora, system-ui, sans-serif;
@@ -196,7 +197,7 @@ button:disabled { opacity: 0.5; cursor: wait; }
   margin-top: -8px;
   font-size: 0.78rem;
   font-weight: 400;
-  color: #8fb0ff;
+  color: #e0a97c;
 }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 
@@ -220,7 +221,7 @@ button:disabled { opacity: 0.5; cursor: wait; }
 }
 #msg.err { border-color: var(--danger); }
 dialog { color: var(--texte); max-width: min(460px, calc(100% - 32px)); }
-dialog::backdrop { background: rgba(4, 8, 16, 0.72); }
+dialog::backdrop { background: rgba(15, 9, 6, 0.75); }
 #numero-genere {
   font-size: 1.3rem;
   font-weight: 700;
@@ -252,7 +253,8 @@ footer {
   header { justify-content: center; }
   main { padding-block: 20px 40px; }
   .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 8px 40px; }
-  form .btn, .grand { width: 100%; }
+  .harcelement { grid-template-columns: 1fr; gap: 14px; }
+  form .btn, .grand, .harcelement .btn { width: 100%; }
 }
 </style>
 </head>
@@ -286,7 +288,11 @@ footer {
 
     <aside class="harcelement">
       <img src="https://raw.githubusercontent.com/buildorastudio2023/Metano-a/refs/heads/main/image.png" alt="Campagne de sensibilisation contre le harcèlement">
-      <a href="https://buildorastudio2023.github.io/STOP-HARCELEMENT/" target="_blank" rel="noopener noreferrer">Stop harcèlement : voir la campagne</a>
+      <div>
+        <h3>Stop au harcèlement</h3>
+        <p>Découvrez notre campagne de sensibilisation.</p>
+        <a class="btn" href="https://buildorastudio2023.github.io/STOP-HARCELEMENT/" target="_blank" rel="noopener noreferrer">Voir la campagne</a>
+      </div>
     </aside>
   </section>
 

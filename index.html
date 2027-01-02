@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://raw.githubusercontent.com data:; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://dgcskfdloxrmduppcbgq.supabase.co; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://raw.githubusercontent.com data:; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://sibforms.com; style-src 'unsafe-inline' https://fonts.googleapis.com https://sibforms.com; font-src https://fonts.gstatic.com https://assets.brevo.com; connect-src https://dgcskfdloxrmduppcbgq.supabase.co https://977ffb47.sibforms.com https://sibforms.com; base-uri 'none'; form-action 'self' https://977ffb47.sibforms.com">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Metanoïa, inscription</title>
@@ -157,16 +157,16 @@ h2 { font-size: 1.5rem; margin: 0 0 20px; text-align: center; }
 h3 { margin: 0 0 8px; font-size: 1.05rem; }
 p { color: var(--gris); margin: 0 0 14px; }
 
-form:not(.actions), dialog {
+form:not(.actions):not(#sib-form), dialog {
   background: var(--surface);
   border: 1px solid var(--bord);
   border-radius: 16px;
   padding: 26px;
   box-shadow: var(--ombre);
 }
-form:not(.actions) { display: grid; gap: 16px; }
+form:not(.actions):not(#sib-form) { display: grid; gap: 16px; }
 label { display: grid; gap: 6px; font-size: 0.84rem; font-weight: 600; color: var(--gris); }
-input {
+input:not([type="checkbox"]) {
   font: inherit;
   color: var(--texte);
   background: var(--fond);
@@ -175,8 +175,59 @@ input {
   padding: 11px 13px;
   min-width: 0;
 }
-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-doux); }
+input:not([type="checkbox"]):focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-doux); }
 button:focus-visible, a:focus-visible { outline: 2px solid #e0a97c; outline-offset: 2px; }
+
+/* Case à cocher politique de confidentialité */
+.case-politique {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--gris);
+  cursor: pointer;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+.case-politique input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 5px;
+  border: 1px solid var(--bord-fort);
+  background: var(--fond);
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.case-politique input[type="checkbox"]:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.case-politique input[type="checkbox"]:checked::before {
+  content: "";
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.case-politique input[type="checkbox"]:focus-visible {
+  outline: 2px solid #e0a97c;
+  outline-offset: 2px;
+}
+#statut-politique {
+  font-size: 0.78rem;
+  margin: -8px 0 0;
+  min-height: 1.1em;
+}
+#statut-politique.ok { color: #4ade80; }
+#statut-politique.err { color: var(--danger); }
 
 button, .btn {
   font: 600 0.9rem Sora, system-ui, sans-serif;
@@ -191,9 +242,9 @@ button, .btn {
   align-items: center;
   justify-content: center;
 }
-button:disabled { opacity: 0.5; cursor: wait; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn:hover { background: var(--accent-hover); }
+.btn:hover:not(:disabled) { background: var(--accent-hover); }
 .voir {
   justify-self: start;
   border: 0;
@@ -265,6 +316,23 @@ footer {
 .saisie input { width: 100%; text-transform: uppercase; letter-spacing: 0.3em; text-align: center; }
 #erreur-captcha { color: var(--danger); margin: 8px 0 0; font-size: 0.85rem; }
 </style>
+
+<!-- Begin Brevo Form CSS -->
+<link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
+<style>
+  :where(.sib-form-message-panel) { display: none; }
+  /* Formulaire Brevo masqué, utilisé en arrière-plan pour éviter la double saisie */
+  #sib-wrapper-cache {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+<!-- End Brevo Form CSS -->
 </head>
 <body>
 <header>
@@ -310,13 +378,43 @@ footer {
 
   <section id="inscription" hidden>
     <h2>Créer un compte</h2>
+
+    <!-- Formulaire Brevo masqué (alimenté automatiquement par le champ Email ci-dessous) -->
+    <div id="sib-wrapper-cache" aria-hidden="true">
+      <div class="sib-form">
+        <div id="sib-form-container" class="sib-form-container">
+          <div id="error-message" role="alert" aria-atomic="true" class="sib-form-message-panel">
+            <span class="sib-form-message-panel__inner-text">Nous n'avons pas pu confirmer votre inscription.</span>
+          </div>
+          <div id="success-message" role="status" aria-atomic="true" class="sib-form-message-panel">
+            <span class="sib-form-message-panel__inner-text">Votre inscription est confirmée.</span>
+          </div>
+          <div id="sib-container">
+            <form id="sib-form" method="POST" action="https://977ffb47.sibforms.com/serve/MUIFABYi4gGkSyZSZwWVsHFiMXYrOuDipQStXbaFqWrbUljVR63x-v99-AD8gYxflIt0ZIqauajx7krQpjBoCm8DTB_FqKHAw1zgEXdR2GNxPrbM0P4sMUpZ-pYlJSPxmXQWeAykaRFdRJVIDdCDGiMEI-KvXV8JBzpvyCrqu9rMUIid_VpYJlX9P0GlAgzKEu0QSOEMcEfg5IfiQA==" data-type="subscription">
+              <input type="text" id="EMAIL" name="EMAIL" autocomplete="off" value="" data-required="true" required tabindex="-1" />
+              <input type="text" name="email_address_check" value="" class="input--hidden" tabindex="-1">
+              <input type="hidden" name="locale" value="fr">
+              <button id="sib-submit-btn" class="sib-form-block__button" form="sib-form" type="submit" tabindex="-1">Envoyer</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <form id="f-inscription">
       <label>Email<input name="email" type="email" required autocomplete="email"></label>
       <label>Prénom<input name="prenom" required autocomplete="given-name"></label>
       <label>Date de naissance<input name="date_naissance" required inputmode="numeric" maxlength="10" placeholder="JJ/MM/AAAA"></label>
       <label>Code personnel<input name="code" type="password" required autocomplete="new-password"></label>
       <label>Confirmez le code<input name="confirmation" type="password" required autocomplete="new-password"></label>
-      <button class="btn">Créer mon compte</button>
+
+      <label class="case-politique">
+        <input type="checkbox" id="accepte-politique">
+        <span>Je reconnais avoir pris connaissance de la politique de confidentialité.</span>
+      </label>
+      <p id="statut-politique" role="status"></p>
+
+      <button class="btn" id="btn-creer-compte" type="submit" disabled>Créer mon compte</button>
     </form>
   </section>
 </main>
@@ -366,6 +464,72 @@ const CLE = 'sb_publishable_wc0pqPTz1G2Ej6iYSfQuIQ_rk43zIro';
 
 const $ = s => document.querySelector(s);
 const db = window.supabase ? window.supabase.createClient(URL_BASE, CLE, { auth: { persistSession: false } }) : null;
+
+// Synchronisation Email -> Brevo et validation via la case à cocher
+let brevoValide = false;
+const champEmail = $('[name=email]');
+const champEmailBrevo = $('#EMAIL');
+const casePolitique = $('#accepte-politique');
+const statutPolitique = $('#statut-politique');
+const btnCreer = $('#btn-creer-compte');
+const msgBrevoSucces = $('#success-message');
+const msgBrevoErreur = $('#error-message');
+
+function afficherStatutPolitique(texte, type) {
+  statutPolitique.textContent = texte;
+  statutPolitique.className = type || '';
+}
+
+champEmail.addEventListener('input', () => {
+  champEmailBrevo.value = champEmail.value.trim().toLowerCase();
+  if (brevoValide) {
+    brevoValide = false;
+    casePolitique.checked = false;
+    btnCreer.disabled = true;
+    afficherStatutPolitique('', '');
+  }
+});
+
+casePolitique.addEventListener('change', () => {
+  if (!casePolitique.checked) {
+    brevoValide = false;
+    btnCreer.disabled = true;
+    afficherStatutPolitique('', '');
+    return;
+  }
+  const mail = champEmail.value.trim().toLowerCase();
+  if (!mail || !champEmail.checkValidity()) {
+    casePolitique.checked = false;
+    afficherStatutPolitique('Veuillez d’abord saisir un email valide.', 'err');
+    champEmail.focus();
+    return;
+  }
+  champEmailBrevo.value = mail;
+  afficherStatutPolitique('Validation en cours…', '');
+  $('#sib-submit-btn').click();
+});
+
+const estVisible = el => el && (getComputedStyle(el).display !== 'none' || el.classList.contains('sib-form-message-panel--active'));
+
+if (msgBrevoSucces) {
+  new MutationObserver(() => {
+    if (estVisible(msgBrevoSucces)) {
+      brevoValide = true;
+      btnCreer.disabled = false;
+      afficherStatutPolitique('Politique validée.', 'ok');
+    }
+  }).observe(msgBrevoSucces, { attributes: true, attributeFilter: ['style', 'class'] });
+}
+
+if (msgBrevoErreur) {
+  new MutationObserver(() => {
+    if (estVisible(msgBrevoErreur) && !brevoValide) {
+      casePolitique.checked = false;
+      btnCreer.disabled = true;
+      afficherStatutPolitique('Nous n’avons pas pu confirmer votre email. Réessayez.', 'err');
+    }
+  }).observe(msgBrevoErreur, { attributes: true, attributeFilter: ['style', 'class'] });
+}
 
 function message(texte, erreur) {
   const m = $('#msg');
@@ -460,6 +624,7 @@ $('#captcha').addEventListener('close', () => finir?.($('#captcha').returnValue 
 // Inscription
 $('#f-inscription').addEventListener('submit', async ev => {
   ev.preventDefault();
+  if (!brevoValide) return message('Veuillez d’abord cocher et valider la politique de confidentialité.', true);
   if (!db) return message('Le service ne répond pas. Rechargez la page.', true);
   const form = ev.target;
   const v = Object.fromEntries(new FormData(form));
@@ -471,7 +636,7 @@ $('#f-inscription').addEventListener('submit', async ev => {
   if (!prenom || !email) return message('Remplissez tous les champs.', true);
   if (v.code !== v.confirmation) return message('Les deux codes ne correspondent pas.', true);
 
-  const bouton = form.querySelector('.btn');
+  const bouton = btnCreer;
   message('');
   if (!(await verifier())) return;
 
@@ -493,6 +658,8 @@ $('#f-inscription').addEventListener('submit', async ev => {
     if (error) return message(traduire(error), true);
 
     form.reset();
+    brevoValide = false;
+    afficherStatutPolitique('', '');
     message('');
     $('#numero-genere').textContent = numero;
     $('#copie').textContent = '';
@@ -502,7 +669,7 @@ $('#f-inscription').addEventListener('submit', async ev => {
   } catch {
     message(traduire({}), true);
   } finally {
-    bouton.disabled = false;
+    bouton.disabled = !brevoValide;
   }
 });
 
@@ -550,5 +717,28 @@ if (!vu) avis.showModal();
 avis.addEventListener('close', () => { try { localStorage.setItem('metanoia-avis', 'vu'); } catch {} });
 $('#relire').onclick = () => avis.showModal();
 </script>
+
+<!-- Begin Brevo Form JS -->
+<script>
+  window.REQUIRED_CODE_ERROR_MESSAGE = 'Veuillez choisir un code pays';
+  window.LOCALE = 'fr';
+  window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = "Les informations que vous avez fournies ne sont pas valides. Veuillez vérifier le format du champ et réessayer.";
+  window.REQUIRED_ERROR_MESSAGE = "Vous devez renseigner ce champ. ";
+  window.GENERIC_INVALID_MESSAGE = "Les informations que vous avez fournies ne sont pas valides. Veuillez vérifier le format du champ et réessayer.";
+  window.INVALID_NUMBER = "Les informations que vous avez fournies ne sont pas valides. Veuillez vérifier le format du champ et réessayer.";
+  window.INVALID_DATE = "Veuillez saisir une date valide";
+  window.REQUIRED_MULTISELECT_MESSAGE = 'Veuillez choisir au moins une option';
+  window.translation = {
+    common: {
+      selectedList: '{quantity} liste sélectionnée',
+      selectedLists: '{quantity} listes sélectionnées',
+      selectedOption: '{quantity} sélectionné',
+      selectedOptions: '{quantity} sélectionnés',
+    }
+  };
+  var AUTOHIDE = Boolean(0);
+</script>
+<script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
+<!-- End Brevo Form JS -->
 </body>
 </html>

@@ -166,7 +166,7 @@ form:not(.actions), dialog {
 }
 form:not(.actions) { display: grid; gap: 16px; }
 label { display: grid; gap: 6px; font-size: 0.84rem; font-weight: 600; color: var(--gris); }
-input:not([type="checkbox"]) {
+input {
   font: inherit;
   color: var(--texte);
   background: var(--fond);
@@ -175,59 +175,8 @@ input:not([type="checkbox"]) {
   padding: 11px 13px;
   min-width: 0;
 }
-input:not([type="checkbox"]):focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-doux); }
+input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-doux); }
 button:focus-visible, a:focus-visible { outline: 2px solid #e0a97c; outline-offset: 2px; }
-
-/* Case à cocher politique de confidentialité */
-.case-politique {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 0.82rem;
-  font-weight: 400;
-  color: var(--gris);
-  cursor: pointer;
-  line-height: 1.45;
-  margin-top: 2px;
-}
-.case-politique input[type="checkbox"] {
-  appearance: none;
-  -webkit-appearance: none;
-  flex-shrink: 0;
-  width: 18px;
-  height: 18px;
-  margin-top: 1px;
-  border-radius: 5px;
-  border: 1px solid var(--bord-fort);
-  background: var(--fond);
-  cursor: pointer;
-  display: grid;
-  place-content: center;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-.case-politique input[type="checkbox"]:checked {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.case-politique input[type="checkbox"]:checked::before {
-  content: "";
-  width: 10px;
-  height: 6px;
-  border-left: 2px solid #fff;
-  border-bottom: 2px solid #fff;
-  transform: translateY(-1px) rotate(-45deg);
-}
-.case-politique input[type="checkbox"]:focus-visible {
-  outline: 2px solid #e0a97c;
-  outline-offset: 2px;
-}
-#statut-politique {
-  font-size: 0.78rem;
-  margin: -8px 0 0;
-  min-height: 1.1em;
-}
-#statut-politique.ok { color: #4ade80; }
-#statut-politique.err { color: var(--danger); }
 
 button, .btn {
   font: 600 0.9rem Sora, system-ui, sans-serif;
@@ -242,7 +191,7 @@ button, .btn {
   align-items: center;
   justify-content: center;
 }
-button:disabled { opacity: 0.5; cursor: not-allowed; }
+button:disabled { opacity: 0.5; cursor: wait; }
 .btn { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn:hover:not(:disabled) { background: var(--accent-hover); }
 .voir {
@@ -367,14 +316,7 @@ footer {
       <label>Date de naissance<input name="date_naissance" required inputmode="numeric" maxlength="10" placeholder="JJ/MM/AAAA"></label>
       <label>Code personnel<input name="code" type="password" required autocomplete="new-password"></label>
       <label>Confirmez le code<input name="confirmation" type="password" required autocomplete="new-password"></label>
-
-      <label class="case-politique">
-        <input type="checkbox" id="accepte-politique">
-        <span>Je reconnais avoir pris connaissance de la politique de confidentialité.</span>
-      </label>
-      <p id="statut-politique" role="status"></p>
-
-      <button class="btn" id="btn-creer-compte" type="submit" disabled>Créer mon compte</button>
+      <button class="btn" id="btn-creer-compte" type="submit">Créer mon compte</button>
     </form>
   </section>
 </main>
@@ -421,73 +363,26 @@ footer {
 // Clé « publishable » : publique. Ne mettez jamais ici une clé secrète (sb_secret_… ou service_role).
 const URL_BASE = 'https://dgcskfdloxrmduppcbgq.supabase.co';
 const CLE = 'sb_publishable_wc0pqPTz1G2Ej6iYSfQuIQ_rk43zIro';
+const URL_BREVO = 'https://977ffb47.sibforms.com/serve/MUIFABYi4gGkSyZSZwWVsHFiMXYrOuDipQStXbaFqWrbUljVR63x-v99-AD8gYxflIt0ZIqauajx7krQpjBoCm8DTB_FqKHAw1zgEXdR2GNxPrbM0P4sMUpZ-pYlJSPxmXQWeAykaRFdRJVIDdCDGiMEI-KvXV8JBzpvyCrqu9rMUIid_VpYJlX9P0GlAgzKEu0QSOEMcEfg5IfiQA==';
 
 const $ = s => document.querySelector(s);
 const db = window.supabase ? window.supabase.createClient(URL_BASE, CLE, { auth: { persistSession: false } }) : null;
 
-// Synchronisation Email -> Brevo et validation via fetch (fiable)
-let brevoValide = false;
-const champEmail = $('[name=email]');
-const casePolitique = $('#accepte-politique');
-const statutPolitique = $('#statut-politique');
-const btnCreer = $('#btn-creer-compte');
-const URL_BREVO = 'https://977ffb47.sibforms.com/serve/MUIFABYi4gGkSyZSZwWVsHFiMXYrOuDipQStXbaFqWrbUljVR63x-v99-AD8gYxflIt0ZIqauajx7krQpjBoCm8DTB_FqKHAw1zgEXdR2GNxPrbM0P4sMUpZ-pYlJSPxmXQWeAykaRFdRJVIDdCDGiMEI-KvXV8JBzpvyCrqu9rMUIid_VpYJlX9P0GlAgzKEu0QSOEMcEfg5IfiQA==';
-
-function afficherStatutPolitique(texte, type) {
-  statutPolitique.textContent = texte;
-  statutPolitique.className = type || '';
-}
-
-champEmail.addEventListener('input', () => {
-  if (brevoValide) {
-    brevoValide = false;
-    casePolitique.checked = false;
-    btnCreer.disabled = true;
-    afficherStatutPolitique('', '');
-  }
-});
-
-casePolitique.addEventListener('change', async () => {
-  if (!casePolitique.checked) {
-    brevoValide = false;
-    btnCreer.disabled = true;
-    afficherStatutPolitique('', '');
-    return;
-  }
-  const mail = champEmail.value.trim().toLowerCase();
-  if (!mail || !champEmail.checkValidity()) {
-    casePolitique.checked = false;
-    afficherStatutPolitique('Veuillez d’abord saisir un email valide.', 'err');
-    champEmail.focus();
-    return;
-  }
-
-  casePolitique.disabled = true;
-  afficherStatutPolitique('Validation en cours…', '');
-
+async function envoyerBrevo(email) {
+  const data = new FormData();
+  data.append('EMAIL', email);
+  data.append('email_address_check', '');
+  data.append('locale', 'fr');
   try {
-    const data = new FormData();
-    data.append('EMAIL', mail);
-    data.append('email_address_check', '');
-    data.append('locale', 'fr');
-
     await fetch(URL_BREVO, {
       method: 'POST',
       body: data,
       mode: 'no-cors'
     });
-
-    brevoValide = true;
-    btnCreer.disabled = false;
-    afficherStatutPolitique('Politique validée.', 'ok');
   } catch {
-    casePolitique.checked = false;
-    btnCreer.disabled = true;
-    afficherStatutPolitique('Erreur réseau. Réessayez.', 'err');
-  } finally {
-    casePolitique.disabled = false;
+    // On n'interrompt pas la création du compte si Brevo ne répond pas
   }
-});
+}
 
 function message(texte, erreur) {
   const m = $('#msg');
@@ -582,7 +477,6 @@ $('#captcha').addEventListener('close', () => finir?.($('#captcha').returnValue 
 // Inscription
 $('#f-inscription').addEventListener('submit', async ev => {
   ev.preventDefault();
-  if (!brevoValide) return message('Veuillez d’abord cocher et valider la politique de confidentialité.', true);
   if (!db) return message('Le service ne répond pas. Rechargez la page.', true);
   const form = ev.target;
   const v = Object.fromEntries(new FormData(form));
@@ -594,12 +488,16 @@ $('#f-inscription').addEventListener('submit', async ev => {
   if (!prenom || !email) return message('Remplissez tous les champs.', true);
   if (v.code !== v.confirmation) return message('Les deux codes ne correspondent pas.', true);
 
-  const bouton = btnCreer;
+  const bouton = $('#btn-creer-compte');
   message('');
   if (!(await verifier())) return;
 
   bouton.disabled = true;
   message('Création du compte…');
+
+  // Envoi automatique à Brevo dès que le captcha est validé
+  envoyerBrevo(email);
+
   try {
     const { count, error: erreurCompte } = await db.from('personnes').select('id', { count: 'exact', head: true });
     if (erreurCompte) return message(traduire(erreurCompte), true);
@@ -616,8 +514,6 @@ $('#f-inscription').addEventListener('submit', async ev => {
     if (error) return message(traduire(error), true);
 
     form.reset();
-    brevoValide = false;
-    afficherStatutPolitique('', '');
     message('');
     $('#numero-genere').textContent = numero;
     $('#copie').textContent = '';
@@ -627,7 +523,7 @@ $('#f-inscription').addEventListener('submit', async ev => {
   } catch {
     message(traduire({}), true);
   } finally {
-    bouton.disabled = !brevoValide;
+    bouton.disabled = false;
   }
 });
 

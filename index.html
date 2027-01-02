@@ -260,6 +260,10 @@ footer {
   .harcelement { grid-template-columns: 1fr; gap: 14px; }
   form .btn, .grand, .harcelement .btn { width: 100%; }
 }
+/* Vérification anti-robot */
+#dessin { display: block; max-width: 100%; margin: 0 auto 14px; border-radius: 10px; background: #f3e7da; }
+.saisie input { width: 100%; text-transform: uppercase; letter-spacing: 0.3em; text-align: center; }
+#erreur-captcha { color: var(--danger); margin: 8px 0 0; font-size: 0.85rem; }
 </style>
 </head>
 <body>
@@ -331,6 +335,21 @@ footer {
   </div>
 </dialog>
 
+<dialog id="captcha">
+  <h3>Vérification</h3>
+  <p>Recopiez les caractères pour prouver que vous n’êtes pas un robot.</p>
+  <canvas id="dessin" width="260" height="80" role="img" aria-label="Code de vérification"></canvas>
+  <div class="saisie">
+    <input id="reponse" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Caractères affichés">
+    <p id="erreur-captcha" role="alert"></p>
+    <div class="actions">
+      <button type="button" class="btn" id="valider">Valider</button>
+      <button type="button" id="changer">Autre code</button>
+      <button type="button" id="annuler">Annuler</button>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="avis" aria-labelledby="avis-titre">
   <h3 id="avis-titre">Vos données chez Metanoïa</h3>
   <p>Les informations de votre compte sont enregistrées dans la base de données de Metanoïa, hébergée par notre prestataire technique Supabase.</p>
@@ -389,6 +408,55 @@ function route() {
 addEventListener('hashchange', route);
 route();
 
+// Vérification anti-robot
+let code = '', finir = null;
+const alea = n => Math.floor(Math.random() * n);
+
+function nouveauCode() {
+  // pas de 0/O ni de 1/I, trop faciles à confondre
+  const lettres = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  code = Array.from({ length: 5 }, () => lettres[alea(lettres.length)]).join('');
+  const c = $('#dessin').getContext('2d');
+  c.clearRect(0, 0, 260, 80);
+  c.font = 'bold 40px Georgia, serif';
+  c.textBaseline = 'middle';
+  [...code].forEach((lettre, i) => {
+    c.save();
+    c.translate(35 + i * 47, 40 + alea(14) - 7);
+    c.rotate((alea(60) - 30) / 100);
+    c.fillStyle = '#3b271a';
+    c.fillText(lettre, -13, 0);
+    c.restore();
+  });
+  for (let i = 0; i < 6; i++) {
+    c.strokeStyle = 'rgba(168, 103, 58, 0.7)';
+    c.beginPath();
+    c.moveTo(alea(260), alea(80));
+    c.lineTo(alea(260), alea(80));
+    c.stroke();
+  }
+  $('#reponse').value = '';
+}
+
+// Renvoie true si la personne a réussi, false si elle annule
+function verifier() {
+  nouveauCode();
+  $('#erreur-captcha').textContent = '';
+  $('#captcha').returnValue = '';
+  $('#captcha').showModal();
+  return new Promise(ok => finir = ok);
+}
+function controler() {
+  if ($('#reponse').value.trim().toUpperCase() === code) return $('#captcha').close('ok');
+  $('#erreur-captcha').textContent = 'Code incorrect, essayez avec celui-ci.';
+  nouveauCode();
+}
+$('#valider').onclick = controler;
+$('#reponse').onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); controler(); } };
+$('#changer').onclick = nouveauCode;
+$('#annuler').onclick = () => $('#captcha').close();
+$('#captcha').addEventListener('close', () => finir?.($('#captcha').returnValue === 'ok'));
+
 // Inscription
 $('#f-inscription').addEventListener('submit', async ev => {
   ev.preventDefault();
@@ -404,6 +472,9 @@ $('#f-inscription').addEventListener('submit', async ev => {
   if (v.code !== v.confirmation) return message('Les deux codes ne correspondent pas.', true);
 
   const bouton = form.querySelector('.btn');
+  message('');
+  if (!(await verifier())) return;
+
   bouton.disabled = true;
   message('Création du compte…');
   try {
